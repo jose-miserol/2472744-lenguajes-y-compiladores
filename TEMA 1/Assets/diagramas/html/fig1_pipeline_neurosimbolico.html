@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pipeline neuro-simbólico en cuatro fases</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:       #f5f5f5;
+      --color-paper-2:     #ececec;
+      --color-ink:         #2d3142;
+      --color-muted:       #4f5d75;
+      --color-soft:        #5a6580;
+      --color-rule:        rgba(45,49,66,0.12);
+      --color-accent:      #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link:        #2e5aa8;
+      --font-sans:   'Geist', system-ui, sans-serif;
+      --font-serif:  'Instrument Serif', 'Noto Serif', 'Times New Roman', serif;
+      --font-mono:   'Geist Mono', ui-monospace, Menlo, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      min-height: 100vh;
+      padding: 2.5rem 2rem;
+      color: var(--color-ink);
+    }
+    .container { max-width: 1280px; margin: 0 auto; }
+    .header { margin-bottom: 1.75rem; }
+    .header-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw + 0.5rem, 2.5rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--color-ink);
+      margin-bottom: 0.45rem;
+    }
+    .subtitle {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--color-muted);
+      max-width: 64ch;
+    }
+    .diagram-container {
+      background: transparent;
+      border: none;
+      padding: 0;
+      width: 100%;
+      overflow-x: auto;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+    .footer {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(45,49,66,0.10);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--color-soft);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <p class="header-eyebrow">Tema 1 · Planteamiento 12 · Arquitectura</p>
+      <h1>Pipeline neuro-simbólico en cuatro fases</h1>
+      <p class="subtitle">Lo probabilístico queda acotado por la gramática GBNF entre capas deterministas de anclaje, compilación y auditoría.</p>
+    </div>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pipeline-neurosimbolico-title pipeline-neurosimbolico-desc">
+        <title id="pipeline-neurosimbolico-title">Pipeline neuro-simbólico en cuatro fases</title>
+        <desc id="pipeline-neurosimbolico-desc">Diagrama de arquitectura del pipeline desde una frase pemón o warao hasta un binario ELF64 verificado en Linux x86_64.</desc>
+
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <rect x="24" y="100" width="224" height="292" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <rect x="36" y="104" width="108" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="90" y="113" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">FASE 1 · ANCLAJE</text>
+        <rect x="272" y="100" width="200" height="292" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <rect x="284" y="104" width="114" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="341" y="113" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">FASE 2 · SINTESIS</text>
+        <rect x="496" y="100" width="440" height="292" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <rect x="508" y="104" width="228" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="622" y="113" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">FASES 3-4 · VERIFICACION Y AUDITORIA</text>
+        <line x1="136" y1="204" x2="136" y2="276" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 228,312 H 252 Q 260,312 260,304 V 256 Q 260,248 268,248 H 292" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="452" y1="248" x2="516" y2="248" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <rect x="462" y="226" width="44" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="484" y="235" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">NASM</text>
+        <line x1="688" y1="248" x2="740" y2="248" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="826" y1="284" x2="826" y2="320" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <path d="M 602,284 V 420 Q 602,428 594,428 H 380 Q 372,428 372,420 V 284" fill="none" stroke="#bf4520" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow-accent)"/>
+        <rect x="418" y="406" width="138" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="487" y="415" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">STDERR · MAX 3 REINTENTOS</text>
+        <rect x="44" y="136" width="184" height="68" rx="6" fill="#f5f5f5"/>
+        <rect x="44" y="136" width="184" height="68" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+        <rect x="52" y="142" width="47" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+        <text x="75.5" y="151" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">INPUT</text>
+        <text x="136" y="174" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Frase indígena</text>
+        <text x="136" y="190" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">pemón / warao</text>
+        <rect x="44" y="276" width="184" height="68" rx="6" fill="#f5f5f5"/>
+        <rect x="44" y="276" width="184" height="68" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <rect x="52" y="282" width="47" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.50)" stroke-width="0.8"/>
+        <text x="75.5" y="291" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">STORE</text>
+        <text x="136" y="314" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Anclaje léxico</text>
+        <text x="136" y="330" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">normalizar + lexicon.json</text>
+        <rect x="292" y="212" width="160" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="292" y="212" width="160" height="72" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <rect x="300" y="218" width="33" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+        <text x="316.5" y="227" fill="#bf4520" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LLM</text>
+        <text x="372" y="252" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">LLM + GBNF</text>
+        <text x="372" y="268" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">T=0 · nasm_subset.gbnf</text>
+        <rect x="516" y="212" width="172" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="516" y="212" width="172" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="524" y="218" width="47" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+        <text x="547.5" y="227" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CHECK</text>
+        <text x="602" y="252" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Auditoría + nasm/ld</text>
+        <text x="602" y="268" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">syscalls 1,60 · ET_EXEC</text>
+        <rect x="740" y="212" width="172" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="740" y="212" width="172" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="748" y="218" width="47" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+        <text x="771.5" y="227" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AUDIT</text>
+        <text x="826" y="252" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Auditoría binaria</text>
+        <text x="826" y="268" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">readelf · objdump · exec</text>
+        <rect x="740" y="320" width="172" height="60" rx="6" fill="#f5f5f5"/>
+        <rect x="740" y="320" width="172" height="60" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <rect x="748" y="326" width="33" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+        <text x="764.5" y="335" fill="#bf4520" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">BIN</text>
+        <text x="826" y="354" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Binario ELF64</text>
+        <text x="826" y="370" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Linux x86_64 verificado</text>
+        <line x1="24" y1="504" x2="936" y2="504" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="24" y="524" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">LEYENDA</text>
+        <rect x="24" y="538" width="14" height="10" rx="2" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+        <text x="44" y="547" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Entrada indígena</text>
+        <rect x="184" y="538" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text x="204" y="547" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Foco / salida ELF64</text>
+        <rect x="356" y="538" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="376" y="547" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Etapa determinista</text>
+        <line x1="528" y1="543" x2="548" y2="543" stroke="#bf4520" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow-accent)"/>
+        <text x="556" y="547" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Bucle de reparación</text>
+      </svg>
+    </div>
+    <div class="footer">
+      <span>Binarios en Fuga · Pipeline neuro-simbólico</span>
+      <span>UNEG · Lenguajes y Compiladores · 2026-II</span>
+    </div>
+  </div>
+</body>
+</html>

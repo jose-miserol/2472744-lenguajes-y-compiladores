@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Composición con Diagramas T</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:       #f5f5f5;
+      --color-paper-2:     #ececec;
+      --color-ink:         #2d3142;
+      --color-muted:       #4f5d75;
+      --color-soft:        #5a6580;
+      --color-rule:        rgba(45,49,66,0.12);
+      --color-accent:      #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link:        #2e5aa8;
+      --font-sans:   'Geist', system-ui, sans-serif;
+      --font-serif:  'Instrument Serif', 'Noto Serif', 'Times New Roman', serif;
+      --font-mono:   'Geist Mono', ui-monospace, Menlo, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      min-height: 100vh;
+      padding: 2.5rem 2rem;
+      color: var(--color-ink);
+    }
+    .container { max-width: 1280px; margin: 0 auto; }
+    .header { margin-bottom: 1.75rem; }
+    .header-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw + 0.5rem, 2.5rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--color-ink);
+      margin-bottom: 0.45rem;
+    }
+    .subtitle {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--color-muted);
+      max-width: 64ch;
+    }
+    .diagram-container {
+      background: transparent;
+      border: none;
+      padding: 0;
+      width: 100%;
+      overflow-x: auto;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+    .footer {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(45,49,66,0.10);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--color-soft);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <p class="header-eyebrow">Tema 1 · Planteamiento 12 · Diagramas T</p>
+      <h1>Composición con Diagramas T</h1>
+      <p class="subtitle">Solo se construye el front-end neuro-simbólico; nasm y ld aportan el back-end determinista sobre Linux x86_64.</p>
+    </div>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="composicion-diagramas-t-title composicion-diagramas-t-desc">
+        <title id="composicion-diagramas-t-title">Composición con Diagramas T</title>
+        <desc id="composicion-diagramas-t-desc">Diagrama T que muestra la composición de traductores desde lengua indígena hasta binario ELF64.</desc>
+
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <rect x="24" y="88" width="432" height="168" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <rect x="36" y="92" width="162" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="117" y="101" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">FRONT-END NEURO-SIMBOLICO</text>
+        <rect x="488" y="88" width="448" height="168" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <rect x="500" y="92" width="204" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="602" y="101" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">BACK-END DETERMINISTA (M_X86_64)</text>
+        <rect x="488" y="288" width="448" height="168" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <rect x="500" y="292" width="138" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="569" y="301" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">AUDITORIA Y EJECUCION</text>
+        <line x1="212" y1="180" x2="252" y2="180" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="206" y="158" width="52" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="232" y="167" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">L_GROUND</text>
+        <line x1="424" y1="180" x2="508" y2="180" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <rect x="444" y="158" width="44" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="466" y="167" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">L_NASM</text>
+        <line x1="680" y1="180" x2="740" y2="180" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="686" y="158" width="48" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="710" y="167" fill="#5a6580" font-size="7.5" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">L_OBJ64</text>
+        <line x1="828" y1="216" x2="828" y2="344" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <rect x="834" y="268" width="48" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="858" y="277" fill="#bf4520" font-size="7.5" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">L_ELF64</text>
+        <line x1="740" y1="380" x2="680" y2="380" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="40" y="144" width="172" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="40" y="144" width="172" height="72" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <rect x="48" y="150" width="61" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.50)" stroke-width="0.8"/>
+        <text x="78.5" y="159" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">T1 · PY</text>
+        <text x="126" y="184" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">T[Python]</text>
+        <text x="126" y="200" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">L_Ind → L_Ground</text>
+        <rect x="252" y="144" width="172" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="252" y="144" width="172" height="72" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <rect x="260" y="150" width="68" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+        <text x="294" y="159" fill="#bf4520" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">T2 · LLM</text>
+        <text x="338" y="184" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">T[LLM + GBNF]</text>
+        <text x="338" y="200" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">L_Ground → L_NASM</text>
+        <rect x="508" y="144" width="172" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="508" y="144" width="172" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="516" y="150" width="68" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+        <text x="550" y="159" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">T3 · ASM</text>
+        <text x="594" y="184" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">T[x86_64] · nasm</text>
+        <text x="594" y="200" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">L_NASM → L_Obj64</text>
+        <rect x="740" y="144" width="176" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="740" y="144" width="176" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="748" y="150" width="61" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+        <text x="778.5" y="159" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">T4 · LD</text>
+        <text x="828" y="184" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">T[x86_64] · ld</text>
+        <text x="828" y="200" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">L_Obj64 → L_ELF64</text>
+        <rect x="508" y="344" width="172" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="508" y="344" width="172" height="72" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <rect x="516" y="350" width="68" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.50)" stroke-width="0.8"/>
+        <text x="550" y="359" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">T5 · AUD</text>
+        <text x="594" y="384" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Auditoría binaria</text>
+        <text x="594" y="400" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">readelf · objdump</text>
+        <rect x="740" y="344" width="176" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="740" y="344" width="176" height="72" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <rect x="748" y="350" width="54" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+        <text x="775" y="359" fill="#bf4520" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TARGET</text>
+        <text x="828" y="384" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">ELF64 ejecutable</text>
+        <text x="828" y="400" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">M_Linux-x86_64</text>
+        <rect x="24" y="288" width="432" height="168" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <rect x="36" y="292" width="180" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="126" y="301" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">COMPOSICIÓN DE TRADUCTORES</text>
+        <text x="40" y="322" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif">Cadena formal de composición (Diagramas T):</text>
+        <rect x="38" y="330" width="404" height="114" rx="6" fill="#ffffff" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text x="50" y="354" font-family="'Geist Mono', monospace" font-size="10" fill="#2d3142">
+          <tspan font-weight="600" fill="#4f5d75">T</tspan><tspan font-size="7" dy="-3" fill="#5a6580">[Python]</tspan><tspan font-size="10" dy="3" fill="#bf4520">(L_Ind → L_Ground)</tspan>
+          <tspan fill="#4f5d75"> ∘ </tspan>
+          <tspan font-weight="600" fill="#bf4520">T</tspan><tspan font-size="7" dy="-3" fill="#bf4520">[LLM+GBNF]</tspan><tspan font-size="10" dy="3" fill="#bf4520">(L_Ground → L_NASM)</tspan>
+        </text>
+        <text x="50" y="380" font-family="'Geist Mono', monospace" font-size="10" fill="#2d3142">
+          <tspan fill="#4f5d75"> ∘ </tspan>
+          <tspan font-weight="600" fill="#2d3142">T</tspan><tspan font-size="7" dy="-3" fill="#5a6580">[x86_64]</tspan><tspan font-size="10" dy="3" fill="#2d3142">(L_NASM → L_Obj64)</tspan>
+          <tspan fill="#4f5d75"> ∘ </tspan>
+          <tspan font-weight="600" fill="#2d3142">T</tspan><tspan font-size="7" dy="-3" fill="#5a6580">[x86_64]</tspan><tspan font-size="10" dy="3" fill="#2d3142">(L_Obj64 → L_ELF64)</tspan>
+        </text>
+        <line x1="50" y1="395" x2="430" y2="395" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="50" y="415" font-family="'Geist Mono', monospace" font-size="10.5" font-weight="600" fill="#2d3142">
+          <tspan fill="#4f5d75">=</tspan> <tspan fill="#bf4520">T</tspan><tspan font-size="7" dy="-3" fill="#5a6580">[Pipeline]</tspan><tspan font-size="10.5" dy="3" fill="#bf4520">(L_Ind → L_ELF64)</tspan>
+        </text>
+        <text x="50" y="432" font-family="'Geist', sans-serif" font-size="9" fill="#5a6580">
+          Reutiliza backend x86_64 determinista (nasm + ld) sin reescribir compilador
+        </text>
+        <line x1="24" y1="504" x2="936" y2="504" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="24" y="524" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">LEYENDA</text>
+        <rect x="24" y="538" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text x="44" y="547" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Síntesis / artefacto final</text>
+        <rect x="224" y="538" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="244" y="547" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Back-end reutilizado</text>
+        <rect x="408" y="538" width="14" height="10" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <text x="428" y="547" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Soporte y auditoría</text>
+      </svg>
+    </div>
+    <div class="footer">
+      <span>Binarios en Fuga · Modelado con Diagramas T</span>
+      <span>UNEG · Lenguajes y Compiladores · 2026-II</span>
+    </div>
+  </div>
+</body>
+</html>
