@@ -1,0 +1,26 @@
+# Subconjunto seguro de NASM x86_64 (sintaxis Intel) en GBNF (llama.cpp).
+# Usable con: llama-server --grammar-file nasm_subset.gbnf  (o campo "grammar" de /completion)
+root        ::= data-sec? text-sec
+data-sec    ::= "section .data\n" data-line+
+data-line   ::= "    " ident " db " db-args "\n"
+db-args     ::= db-item (", " db-item)*
+db-item     ::= string | number
+text-sec    ::= "section .text\nglobal _start\n_start:\n" stmt+
+stmt        ::= label-def | instr-line
+label-def   ::= ident ":\n"
+instr-line  ::= "    " instr "\n"
+instr       ::= "mov " reg ", " operand
+              | "mov " mem-rel ", " reg
+              | "lea " reg ", " mem-rel
+              | "add " reg ", " operand
+              | "sub " reg ", " operand
+              | "xor " reg ", " reg
+              | "cmp " reg ", " operand
+              | ("jmp" | "jz" | "jnz" | "jg" | "jl") " " ident
+              | "syscall"
+operand     ::= reg | number | mem-rel
+mem-rel     ::= "[rel " ident "]"
+reg         ::= "rax" | "rbx" | "rcx" | "rdx" | "rsi" | "rdi" | "al" | "bl" | "cl" | "dl"
+ident       ::= [a-z_] [a-z0-9_]*
+string      ::= "\"" [^"\n\r]+ "\""
+number      ::= "0x" [0-9a-fA-F]+ | [0-9]+
