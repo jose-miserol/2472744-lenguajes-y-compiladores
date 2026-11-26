@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "nota_validacion": "Glosas tomadas de las fuentes citadas en el informe. NO han sido validadas por hablantes nativos; tratar como prototipo lexico y revisar con docentes interculturales bilingues.",
+    "fuentes": [
+      "Armellada (1943-1944, 2007)",
+      "Armellada y Olza (1999)",
+      "Barral (1965, 1979)",
+      "Romero-Figueroa (1985, 1997)"
+    ],
+    "arquitectura_destino": "Linux x86_64 ELF64 (NASM Intel)"
+  },
+  "pemon": {
+    "order": "SOV_POSPOSICIONAL",
+    "numerals": {
+      "mia toukin": 5, "mia toikin": 5,
+      "toukin": 1, "teukin": 1, "toikin": 1,
+      "sakone": 2, "sakune": 2,
+      "seurawone": 3, "eseurawone": 3,
+      "sakororone": 4, "nauru": 4
+    },
+    "primitives": {
+      "konekako": {"gloss": "hacer/calcular (imperativo 2s)", "op": "COMPUTE"},
+      "da'ro": {"gloss": "con (posposicion comitativa)", "op": "ADD"},
+      "yentai": {"gloss": "mas que (comparacion)", "op": "CMP_GT"},
+      "pra": {"gloss": "negacion/ausencia", "op": "ZERO_OR_NOT"},
+      "remato": {"gloss": "leer/mirar/mostrar", "op": "SYS_WRITE"},
+      "waku": {"gloss": "bueno", "op": "ADJ_OK"},
+      "mayinton": {"gloss": "noticias/mensaje", "op": "MSG"},
+      "yiwarana": {"gloss": "fin/terminar", "op": "SYS_EXIT"}
+    }
+  },
+  "warao": {
+    "order": "OSV_OBJETO_SUJETO_VERBO",
+    "numerals": {
+      "jisaka": 1, "isaka": 1,
+      "manamo": 2,
+      "dijanamo": 3,
+      "orabakaya": 4, "orobakaya": 4,
+      "mojabasi": 5
+    },
+    "primitives": {
+      "takitane": {"gloss": "hacer/proceder/obrar", "op": "COMPUTE"},
+      "warakitane": {"gloss": "hablar/emitir", "op": "SYS_WRITE"},
+      "dibukitane": {"gloss": "hablar/decir", "op": "SYS_WRITE"},
+      "narukitane": {"gloss": "ir/saltar", "op": "LOOP_OR_JMP"},
+      "teribukitane": {"gloss": "leer", "op": "SYS_READ"},
+      "yakera": {"gloss": "bueno/correcto", "op": "ADJ_OK"}
+    }
+  }
+}
