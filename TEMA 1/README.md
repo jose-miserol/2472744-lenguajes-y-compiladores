@@ -6,7 +6,7 @@
 **Docente:** Ing. Félix Márquez
 **Período lectivo:** Trimestre 2026-II  
 
-Esta carpeta contiene los entregables del grupo Binarios en Fuga correspondientes al Tema 1: el informe de investigación y el prototipo del Planteamiento 12, la solución del Reto Evaluado (*Puturu-ASM / Warao-Bin*), la presentación de defensa y el registro del video en Google Drive.
+Esta carpeta contiene los entregables del grupo Binarios en Fuga correspondientes al Tema 1: el informe de investigación y el prototipo del Planteamiento 12, la solución del Reto Evaluado, la presentación de defensa y el registro del video en Google Drive.
 
 ## Integrantes
 
