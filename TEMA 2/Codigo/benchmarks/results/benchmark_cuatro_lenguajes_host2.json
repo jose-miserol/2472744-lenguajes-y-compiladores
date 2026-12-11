@@ -1,0 +1,96 @@
+{
+ "host": {
+  "cpu": "Intel Xeon (1 vCPU, L2 2 MiB)",
+  "ram": "4 GB",
+  "os": "Ubuntu 24.04.5 LTS",
+  "toolchains": {
+   "R": "4.3.3",
+   "Python": "3.12.3",
+   "Rust": "rustc 1.75.0 (-O3, LTO)",
+   "Mojo": "1.2.0 (mojo build -O3)"
+  },
+  "protocol": "taskset -c 0; N=200: 2 warmup + 10 corridas; N=500: 1 warmup + 5 corridas; mediana e IQR; RSS pico con GNU time"
+ },
+ "results": {
+  "R_200": {
+   "median_ms": 601.5,
+   "iqr_ms": 15.5,
+   "rss_mib": 68.09,
+   "checksums": [
+    "1957209.707170"
+   ],
+   "runs": 10,
+   "rss_peak_mib": 68.07
+  },
+  "Python_200": {
+   "median_ms": 310.146,
+   "iqr_ms": 2.328,
+   "rss_mib": 15.98,
+   "checksums": [
+    "1957209.707170"
+   ],
+   "runs": 10,
+   "rss_peak_mib": 16.03
+  },
+  "Rust_200": {
+   "median_ms": 1.681,
+   "iqr_ms": 0.051,
+   "rss_mib": 12.21,
+   "checksums": [
+    "1957209.707170"
+   ],
+   "runs": 10,
+   "rss_peak_mib": 2.86
+  },
+  "Mojo_200": {
+   "median_ms": 19.35,
+   "iqr_ms": 0.035,
+   "rss_mib": 12.21,
+   "checksums": [
+    "1957209.707170"
+   ],
+   "runs": 10,
+   "rss_peak_mib": 9.86
+  },
+  "R_500": {
+   "median_ms": 9448.0,
+   "iqr_ms": 44.0,
+   "rss_mib": 85.9,
+   "checksums": [
+    "30580031.744468"
+   ],
+   "runs": 5,
+   "rss_peak_mib": 85.95
+  },
+  "Python_500": {
+   "median_ms": 4936.209,
+   "iqr_ms": 64.437,
+   "rss_mib": 40.11,
+   "checksums": [
+    "30580031.744468"
+   ],
+   "runs": 5,
+   "rss_peak_mib": 40.16
+  },
+  "Rust_500": {
+   "median_ms": 29.248,
+   "iqr_ms": 1.499,
+   "rss_mib": 12.21,
+   "checksums": [
+    "30580031.744468"
+   ],
+   "runs": 5,
+   "rss_peak_mib": 7.61
+  },
+  "Mojo_500": {
+   "median_ms": 316.148,
+   "iqr_ms": 4.325,
+   "rss_mib": 14.66,
+   "checksums": [
+    "30580031.744468"
+   ],
+   "runs": 5,
+   "rss_peak_mib": 14.67
+  }
+ }
+}

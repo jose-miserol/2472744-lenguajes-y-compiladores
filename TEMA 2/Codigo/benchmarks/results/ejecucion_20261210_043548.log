@@ -1,0 +1,63 @@
+==================================================================
+ BENCHMARK MULTIPLICACION DENSA DE MATRICES (N=200)
+ Warmup=1 | Repeticiones medidas=5 | Baseline runs=5
+==================================================================
+SO / Kernel   : Linux 6.12.105+ x86_64
+CPU           : Intel(R) Xeon(R) Platinum 8481C
+Topologia CPU : 2 vCPUs [virtualizado] (reportado: 1s x 2c x 1t)
+Virtualizacion: KVM (full)
+RAM Total     : 7.8Gi
+Medidor RSS   : /usr/bin/time (modo=gnu)
+Afinidad CPU  : taskset -c 0
+------------------------------------------------------------------
+Versiones de Toolchains:
+  R      : Rscript (R) version 4.2.2 Patched (2022-11-10 r83330)
+  Python : Python 3.11.2
+  Rust   : rustc 1.63.0
+  Mojo   : [NO INSTALADO]
+==================================================================
+
+>>> Compilando Rust (cargo build --release)...
+
+>>> Midiendo memoria RSS baseline (proceso hello/exit)...
+  Baseline R (hello/exit, n=5): Mediana=40.4805 MiB (IQR=0.0625 MiB)
+  Baseline Python (hello/exit, n=5): Mediana=2.7500 MiB (IQR=0.0000 MiB)
+  Baseline Rust (hello/exit, n=5): Mediana=0.2695 MiB (IQR=0.1054 MiB)
+
+==================================================================
+ TAMANO DE MATRIZ: N=200x200
+==================================================================
+
+>>> Ejecutando R (N=200)...
+  Run 1/5: TIME_MS=611.000000 ms | PEAK_RSS=59.6133 MiB | CHECKSUM=1957209.707170
+  Run 2/5: TIME_MS=612.000000 ms | PEAK_RSS=59.5547 MiB | CHECKSUM=1957209.707170
+  Run 3/5: TIME_MS=622.000000 ms | PEAK_RSS=59.6133 MiB | CHECKSUM=1957209.707170
+  Run 4/5: TIME_MS=617.000000 ms | PEAK_RSS=59.5977 MiB | CHECKSUM=1957209.707170
+  Run 5/5: TIME_MS=612.000000 ms | PEAK_RSS=59.5391 MiB | CHECKSUM=1957209.707170
+  [RESUMEN R N=200] Tiempo: Mediana=612.0000 ms (IQR=5.0000 ms | Min=611.0000 | Max=622.0000 | Media=614.8000±4.6583 ms)
+  [MEMORIA R N=200] RSS Bruto=59.5977 MiB (IQR=0.0586) | Baseline=40.4805 MiB | RSS Neto Est.=19.1172 MiB (Teorico 3*N^2*8B=0.9155 MiB) | Checksum=1957209.707170 [OK]
+
+>>> Ejecutando Python (N=200)...
+  Run 1/5: TIME_MS=333.558100 ms | PEAK_RSS=9.3750 MiB | CHECKSUM=1957209.707170
+  Run 2/5: TIME_MS=338.817600 ms | PEAK_RSS=9.3750 MiB | CHECKSUM=1957209.707170
+  Run 3/5: TIME_MS=340.816700 ms | PEAK_RSS=9.3750 MiB | CHECKSUM=1957209.707170
+  Run 4/5: TIME_MS=340.190600 ms | PEAK_RSS=9.3750 MiB | CHECKSUM=1957209.707170
+  Run 5/5: TIME_MS=335.197900 ms | PEAK_RSS=9.3750 MiB | CHECKSUM=1957209.707170
+  [RESUMEN Python N=200] Tiempo: Mediana=338.8176 ms (IQR=4.9927 ms | Min=333.5581 | Max=340.8167 | Media=337.7162±3.1851 ms)
+  [MEMORIA Python N=200] RSS Bruto=9.3750 MiB (IQR=0.0000) | Baseline=2.7500 MiB | RSS Neto Est.=6.6250 MiB (Teorico 3*N^2*8B=0.9155 MiB) | Checksum=1957209.707170 [OK]
+
+>>> Ejecutando Rust (N=200)...
+  Run 1/5: TIME_MS=1.952500 ms | PEAK_RSS=1.3008 MiB | CHECKSUM=1957209.707170
+  Run 2/5: TIME_MS=1.714500 ms | PEAK_RSS=1.2891 MiB | CHECKSUM=1957209.707170
+  Run 3/5: TIME_MS=1.890300 ms | PEAK_RSS=1.3008 MiB | CHECKSUM=1957209.707170
+  Run 4/5: TIME_MS=1.861000 ms | PEAK_RSS=1.3008 MiB | CHECKSUM=1957209.707170
+  Run 5/5: TIME_MS=1.861200 ms | PEAK_RSS=1.2695 MiB | CHECKSUM=1957209.707170
+  [RESUMEN Rust N=200] Tiempo: Mediana=1.8612 ms (IQR=0.0293 ms | Min=1.7145 | Max=1.9525 | Media=1.8559±0.0874 ms)
+  [MEMORIA Rust N=200] RSS Bruto=1.3008 MiB (IQR=0.0117) | Baseline=0.2695 MiB | RSS Neto Est.=1.0313 MiB (Teorico 3*N^2*8B=0.9155 MiB) | Checksum=1957209.707170 [OK]
+>>> Mojo: [PENDIENTE DE EJECUCION LOCAL] (toolchain mojo no detectado en este host)
+
+==================================================================
+Evidencia guardada en:
+  Log : /working_dir/c_5d2becdedac47be2/repo_v2/asignacion-ii-uneg-2026-ii/benchmarks/results/ejecucion_20261210_043548.log
+  CSV : /working_dir/c_5d2becdedac47be2/repo_v2/asignacion-ii-uneg-2026-ii/benchmarks/results/resumen_20261210_043548.csv
+==================================================================
