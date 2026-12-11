@@ -1411,6 +1411,48 @@ body {
   }
 }
 
+  /* ==========================================================================
+   Vista simple (modo explicación): oculta lo accesorio sin quitar funciones.
+   El botón VISTA SIMPLE / VISTA COMPLETA de la barra superior la alterna.
+   ========================================================================== */
+.gcs-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--gcs-radius-sm);
+  border: 1px solid var(--gcs-border-strong);
+  background: var(--gcs-surface-2);
+  color: var(--gcs-text-muted);
+  font-family: var(--gcs-font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.gcs-view-btn:hover {
+  border-color: var(--gcs-accent);
+  color: var(--gcs-text);
+}
+
+.gcs-view-btn.is-on {
+  background: var(--gcs-accent-dim);
+  border-color: var(--gcs-accent-border);
+  color: var(--gcs-accent);
+}
+
+.gcs-root.is-simple [data-simple-hide],
+.gcs-root.is-simple .gcs-hud-ah-svg,
+.gcs-root.is-simple .gcs-speed-select,
+.gcs-root.is-simple .gcs-sub-num,
+.gcs-root.is-simple .gcs-card:has([data-advanced-card]),
+.gcs-root.is-simple .gcs-actuator-row:has([data-advanced-row]) {
+  display: none;
+}
+
   </style>
 </head>
 <body>
@@ -6104,7 +6146,7 @@ body {
 
     _renderShell() {
       this.root.innerHTML = `
-        <div class="gcs-root" data-gcs-root>
+        <div class="gcs-root is-simple" data-gcs-root>
           <!-- TOP BAR -->
           <header class="gcs-topbar">
             <div class="gcs-brand">
@@ -6132,11 +6174,15 @@ body {
               <div class="gcs-cam-group" role="group" aria-label="Selector de cámara" data-el="camGroup">
                 <button type="button" class="gcs-cam-btn is-active" data-cam="orbit">Órbita</button>
                 <button type="button" class="gcs-cam-btn" data-cam="follow">Seguimiento</button>
-                <button type="button" class="gcs-cam-btn" data-cam="fpv">FPV</button>
+                <button type="button" class="gcs-cam-btn" data-simple-hide data-cam="fpv">FPV</button>
                 <button type="button" class="gcs-cam-btn" data-cam="top">Cenital</button>
               </div>
 
-              <button type="button" class="gcs-audio-btn" data-el="audioBtn" aria-pressed="false" title="Activar o silenciar audio sintetizado">
+              <button type="button" class="gcs-view-btn is-on" data-el="simpleBtn" aria-pressed="true" title="Alternar entre la vista simple (para explicar) y la vista completa">
+                <span data-el="simpleLabel">VISTA SIMPLE</span>
+              </button>
+
+              <button type="button" class="gcs-audio-btn" data-simple-hide data-el="audioBtn" aria-pressed="false" title="Activar o silenciar audio sintetizado">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-el="audioIcon">
                   <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                   <line x1="23" y1="9" x2="17" y2="15"></line>
@@ -6235,7 +6281,7 @@ body {
                 <button type="button" role="tab" class="gcs-tab-btn is-active" data-tab="telemetry" aria-selected="true">Telemetría</button>
                 <button type="button" role="tab" class="gcs-tab-btn" data-tab="code" aria-selected="false">Código AERO-D</button>
                 <button type="button" role="tab" class="gcs-tab-btn" data-tab="tokens" aria-selected="false">Tokens / AST</button>
-                <button type="button" role="tab" class="gcs-tab-btn" data-tab="env" aria-selected="false">Entorno</button>
+                <button type="button" role="tab" class="gcs-tab-btn" data-simple-hide data-tab="env" aria-selected="false">Entorno</button>
               </nav>
 
               <div class="gcs-tab-panels">
@@ -6244,7 +6290,7 @@ body {
                   <!-- 1. Propulsión BLDC -->
                   <section class="gcs-card">
                     <div class="gcs-card-head">
-                      <h3 class="gcs-card-title">1. Propulsión BLDC</h3>
+                      <h3 class="gcs-card-title" data-advanced-card>1. Propulsión BLDC</h3>
                       <div style="display:flex; gap:5px; align-items:center;">
                         <span class="gcs-badge is-info" data-el="telModeBadge">EN TIERRA</span>
                         <span class="gcs-badge" data-el="telArmedBadge"><span class="gcs-badge-dot"></span>DESARMADOS</span>
@@ -6269,7 +6315,7 @@ body {
                   <!-- 2. IMU / GNSS / LiDAR -->
                   <section class="gcs-card">
                     <div class="gcs-card-head">
-                      <h3 class="gcs-card-title">2. IMU / GNSS / LiDAR</h3>
+                      <h3 class="gcs-card-title" data-advanced-card>2. IMU / GNSS / LiDAR</h3>
                       <span class="gcs-badge is-ok" data-el="telImuBadge"><span class="gcs-badge-dot"></span>ESTABLE</span>
                     </div>
                     <div class="gcs-imu-layout">
@@ -6298,7 +6344,7 @@ body {
                   <!-- 3. Batería LiPo -->
                   <section class="gcs-card" data-el="batCard">
                     <div class="gcs-card-head">
-                      <h3 class="gcs-card-title">3. Batería LiPo</h3>
+                      <h3 class="gcs-card-title"><span class="gcs-sub-num">3. </span>Batería LiPo</h3>
                       <span class="gcs-badge is-ok" data-el="batStatusBadge">NOMINAL</span>
                     </div>
                     <div class="gcs-bat-header">
@@ -6316,7 +6362,7 @@ body {
                   <!-- 4. Proximidad y Obstáculos -->
                   <section class="gcs-card" data-el="proxCard">
                     <div class="gcs-card-head">
-                      <h3 class="gcs-card-title">4. Proximidad y Obstáculos</h3>
+                      <h3 class="gcs-card-title"><span class="gcs-sub-num">4. </span>Proximidad y Obstáculos</h3>
                       <span class="gcs-prox-alert-pill" data-el="proxAlertPill">ALERTA &lt; 3.5 m</span>
                     </div>
                     <div class="gcs-prox-row">
@@ -6334,7 +6380,7 @@ body {
                   <!-- 5. Carga Útil y Actuadores -->
                   <section class="gcs-card">
                     <div class="gcs-card-head">
-                      <h3 class="gcs-card-title">5. Carga Útil y Actuadores</h3>
+                      <h3 class="gcs-card-title"><span class="gcs-sub-num">5. </span>Carga Útil y Actuadores</h3>
                     </div>
                     <div class="gcs-actuators-list">
                       <div class="gcs-actuator-row">
@@ -6346,7 +6392,7 @@ body {
                         <span class="gcs-badge" data-el="actBeaconBadge">INACTIVA</span>
                       </div>
                       <div class="gcs-actuator-row">
-                        <span class="gcs-actuator-name">Cámara a bordo</span>
+                        <span class="gcs-actuator-name" data-advanced-row>Cámara a bordo</span>
                         <span class="gcs-badge is-info" data-el="actCamBadge">ÓPTICA</span>
                       </div>
                     </div>
@@ -6531,6 +6577,12 @@ body {
         });
       });
 
+      // Vista simple / completa
+      this._els.simpleBtn.addEventListener('click', () => {
+        const rootEl = this.root.querySelector('[data-gcs-root]');
+        this.setSimpleMode(!rootEl.classList.contains('is-simple'));
+      });
+
       // Audio toggle (user gesture unlocks Web Audio API)
       this._els.audioBtn.addEventListener('click', () => {
         const enabled = this.audio.toggle();
@@ -6671,6 +6723,19 @@ body {
       this._els.tabPanes.forEach((p) => {
         p.classList.toggle('is-active', p.getAttribute('data-pane') === tabId);
       });
+    }
+
+    setSimpleMode(on) {
+      const rootEl = this.root.querySelector('[data-gcs-root]');
+      rootEl.classList.toggle('is-simple', on);
+      this._els.simpleBtn.classList.toggle('is-on', on);
+      this._els.simpleBtn.setAttribute('aria-pressed', String(on));
+      this._els.simpleLabel.textContent = on ? 'VISTA SIMPLE' : 'VISTA COMPLETA';
+      if (on) {
+        // Las pestañas y cámaras ocultas no deben quedar activas
+        if (this.state.activeTab === 'env') this.setActiveTab('telemetry');
+        if (this.state.camera === 'fpv') this.setCamera('orbit', false);
+      }
     }
 
     setScenario(scenarioId, silent = false) {
