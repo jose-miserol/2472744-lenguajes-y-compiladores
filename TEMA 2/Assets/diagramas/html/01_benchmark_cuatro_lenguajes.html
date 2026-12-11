@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Benchmark de cuatro lenguajes — N=200 y N=500</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:       #f4f4f5;
+      --color-paper-2:     #ffffff;
+      --color-ink:         #1e2330;
+      --color-muted:       #5a6070;
+      --color-soft:        #303541;
+      --color-rule:        rgba(30,35,48,0.12);
+      --color-rule-solid:  rgba(90,96,112,0.28);
+      --color-accent:      #c2461c;
+      --color-accent-tint: rgba(194,70,28,0.09);
+      --color-link:        #2f6f8f;
+      --font-sans:   'Geist', system-ui, -apple-system, sans-serif;
+      --font-serif:  'Instrument Serif', Georgia, serif;
+      --font-mono:   'Geist Mono', ui-monospace, Menlo, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      padding: 2.5rem 2rem;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .header { margin-bottom: 1.75rem; }
+    .header-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 2.8vw + 0.8rem, 2.35rem);
+      font-weight: 400;
+      line-height: 1.12;
+      color: var(--color-ink);
+      margin-bottom: 0.4rem;
+    }
+    .subtitle {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--color-muted);
+      max-width: 66ch;
+    }
+    .diagram-container { overflow-x: auto; }
+    svg { width: 100%; min-width: 1000px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+    .footer {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--color-rule);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--color-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <p class="header-eyebrow">Actividad II · Benchmarking controlado (Host 2)</p>
+      <h1>Brecha de rendimiento entre lenguajes compilados e interpretados</h1>
+      <p class="subtitle">Mediana de tiempo de ejecución sobre el mismo núcleo matmul i-k-j con paridad IEEE 754 exacta en R, Python, Mojo y Rust.</p>
+    </div>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="benchmark-4-lenguajes-title benchmark-4-lenguajes-desc">
+        <title id="benchmark-4-lenguajes-title">Comparativa de rendimiento en cuatro lenguajes (N=200 y N=500)</title>
+        <desc id="benchmark-4-lenguajes-desc">Barras horizontales de mediana de tiempo de ejecución en milisegundos para R, Python, Mojo y Rust en N=200 y N=500 sobre Ubuntu 24.04 KVM con taskset en un núcleo.</desc>
+        <rect width="100%" height="100%" fill="#f4f4f5"/>
+
+        <text x="112" y="44" fill="#1e2330" font-size="13" font-weight="600" font-family="'Geist', sans-serif">N = 200 (0.92 MiB · cabe en L2)</text>
+        <text x="112" y="60" fill="#5a6070" font-size="9" font-family="'Geist Mono', monospace">10 corridas · mediana [ms] · menor es mejor</text>
+
+        <text x="588" y="44" fill="#1e2330" font-size="13" font-weight="600" font-family="'Geist', sans-serif">N = 500 (5.72 MiB · desborda L2)</text>
+        <text x="588" y="60" fill="#5a6070" font-size="9" font-family="'Geist Mono', monospace">5 corridas · mediana [ms] · menor es mejor</text>
+
+        <line x1="112" y1="84" x2="112" y2="392" stroke="rgba(30,35,48,0.28)" stroke-width="1"/>
+        <text x="112" y="410" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">0</text>
+        <line x1="210" y1="84" x2="210" y2="392" stroke="rgba(30,35,48,0.09)" stroke-width="0.8"/>
+        <text x="210" y="410" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">200</text>
+        <line x1="309" y1="84" x2="309" y2="392" stroke="rgba(30,35,48,0.09)" stroke-width="0.8"/>
+        <text x="309" y="410" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">400</text>
+        <line x1="407" y1="84" x2="407" y2="392" stroke="rgba(30,35,48,0.09)" stroke-width="0.8"/>
+        <text x="407" y="410" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">600</text>
+        <text x="272" y="428" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">TIEMPO DE EJECUCIÓN (MS)</text>
+        <line x1="588" y1="84" x2="588" y2="392" stroke="rgba(30,35,48,0.28)" stroke-width="1"/>
+        <text x="588" y="410" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">0</text>
+        <line x1="668" y1="84" x2="668" y2="392" stroke="rgba(30,35,48,0.09)" stroke-width="0.8"/>
+        <text x="668" y="410" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">2,500</text>
+        <line x1="748" y1="84" x2="748" y2="392" stroke="rgba(30,35,48,0.09)" stroke-width="0.8"/>
+        <text x="748" y="410" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">5,000</text>
+        <line x1="828" y1="84" x2="828" y2="392" stroke="rgba(30,35,48,0.09)" stroke-width="0.8"/>
+        <text x="828" y="410" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">7,500</text>
+        <line x1="908" y1="84" x2="908" y2="392" stroke="rgba(30,35,48,0.09)" stroke-width="0.8"/>
+        <text x="908" y="410" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">10,000</text>
+        <text x="748" y="428" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">TIEMPO DE EJECUCIÓN (MS)</text>
+        <text x="100" y="136" fill="#1e2330" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="end">R 4.3.3</text>
+        <text x="100" y="150" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">RSS 68.07 MiB</text>
+        <rect x="112" y="120" width="296" height="36" rx="3" fill="#f4f4f5"/>
+        <rect x="112" y="120" width="296" height="36" rx="3" fill="rgba(90,96,112,0.14)" stroke="#5a6070" stroke-width="1.2"/>
+        <text x="400" y="142" fill="#1e2330" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="end">601.50 ms (357.8×)</text>
+        <text x="100" y="208" fill="#1e2330" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="end">Python 3.12</text>
+        <text x="100" y="222" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">RSS 16.03 MiB</text>
+        <rect x="112" y="192" width="153" height="36" rx="3" fill="#f4f4f5"/>
+        <rect x="112" y="192" width="153" height="36" rx="3" fill="rgba(90,96,112,0.14)" stroke="#5a6070" stroke-width="1.2"/>
+        <text x="257" y="214" fill="#1e2330" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="end">310.15 ms (184.5×)</text>
+        <text x="100" y="280" fill="#1e2330" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="end">Mojo 1.2.0</text>
+        <text x="100" y="294" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">RSS 9.86 MiB</text>
+        <rect x="112" y="264" width="10" height="36" rx="3" fill="#f4f4f5"/>
+        <rect x="112" y="264" width="10" height="36" rx="3" fill="rgba(47,111,143,0.16)" stroke="#2f6f8f" stroke-width="1.2"/>
+        <text x="130" y="286" fill="#1e2330" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="start">19.35 ms (11.5×)</text>
+        <text x="100" y="352" fill="#c2461c" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="end">Rust 1.75</text>
+        <text x="100" y="366" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">RSS 2.86 MiB</text>
+        <rect x="112" y="336" width="4" height="36" rx="3" fill="#f4f4f5"/>
+        <rect x="112" y="336" width="4" height="36" rx="3" fill="rgba(194,70,28,0.16)" stroke="#c2461c" stroke-width="1.2"/>
+        <text x="124" y="358" fill="#c2461c" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="start">1.68 ms (1.0×)</text>
+        <text x="576" y="136" fill="#1e2330" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="end">R 4.3.3</text>
+        <text x="576" y="150" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">RSS 85.95 MiB</text>
+        <rect x="588" y="120" width="302" height="36" rx="3" fill="#f4f4f5"/>
+        <rect x="588" y="120" width="302" height="36" rx="3" fill="rgba(90,96,112,0.14)" stroke="#5a6070" stroke-width="1.2"/>
+        <text x="882" y="142" fill="#1e2330" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="end">9,448.00 ms (323.0×)</text>
+        <text x="576" y="208" fill="#1e2330" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="end">Python 3.12</text>
+        <text x="576" y="222" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">RSS 40.16 MiB</text>
+        <rect x="588" y="192" width="158" height="36" rx="3" fill="#f4f4f5"/>
+        <rect x="588" y="192" width="158" height="36" rx="3" fill="rgba(90,96,112,0.14)" stroke="#5a6070" stroke-width="1.2"/>
+        <text x="738" y="214" fill="#1e2330" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="end">4,936.21 ms (168.8×)</text>
+        <text x="576" y="280" fill="#1e2330" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="end">Mojo 1.2.0</text>
+        <text x="576" y="294" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">RSS 14.67 MiB</text>
+        <rect x="588" y="264" width="10" height="36" rx="3" fill="#f4f4f5"/>
+        <rect x="588" y="264" width="10" height="36" rx="3" fill="rgba(47,111,143,0.16)" stroke="#2f6f8f" stroke-width="1.2"/>
+        <text x="606" y="286" fill="#1e2330" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="start">316.15 ms (10.8×)</text>
+        <text x="576" y="352" fill="#c2461c" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="end">Rust 1.75</text>
+        <text x="576" y="366" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">RSS 7.61 MiB</text>
+        <rect x="588" y="336" width="4" height="36" rx="3" fill="#f4f4f5"/>
+        <rect x="588" y="336" width="4" height="36" rx="3" fill="rgba(194,70,28,0.16)" stroke="#c2461c" stroke-width="1.2"/>
+        <text x="600" y="358" fill="#c2461c" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="start">29.25 ms (1.0×)</text>
+
+        <line x1="24" y1="444" x2="976" y2="444" stroke="rgba(30,35,48,0.12)" stroke-width="1"/>
+        <rect x="24" y="456" width="12" height="10" rx="2" fill="rgba(194,70,28,0.16)" stroke="#c2461c" stroke-width="1"/>
+        <text x="42" y="464" fill="#303541" font-size="9" font-family="'Geist', sans-serif">Referencia compilada (Rust LLVM -O3)</text>
+        <rect x="248" y="456" width="12" height="10" rx="2" fill="rgba(47,111,143,0.16)" stroke="#2f6f8f" stroke-width="1"/>
+        <text x="266" y="464" fill="#303541" font-size="9" font-family="'Geist', sans-serif">Compilado MLIR escalar (Mojo 1.2.0)</text>
+        <rect x="472" y="456" width="12" height="10" rx="2" fill="rgba(90,96,112,0.14)" stroke="#5a6070" stroke-width="1"/>
+        <text x="490" y="464" fill="#303541" font-size="9" font-family="'Geist', sans-serif">Interpretado / VM (Python, R)</text>
+        <text x="976" y="464" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">Xeon 1 vCPU · 4 GB RAM · Ubuntu 24.04 · Checksum idéntico</text>
+      </svg>
+    </div>
+    <div class="footer">
+      <span>Fuente: benchmark_cuatro_lenguajes_host2.json (taskset -c 0)</span>
+      <span>UNEG · Lenguaje y Compiladores 2026-II · Binarios en Fuga</span>
+    </div>
+  </div>
+</body>
+</html>

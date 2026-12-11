@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AST conceptual del núcleo matmul i-k-j</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:       #f4f4f5;
+      --color-paper-2:     #ffffff;
+      --color-ink:         #1e2330;
+      --color-muted:       #5a6070;
+      --color-soft:        #303541;
+      --color-rule:        rgba(30,35,48,0.12);
+      --color-rule-solid:  rgba(90,96,112,0.28);
+      --color-accent:      #c2461c;
+      --color-accent-tint: rgba(194,70,28,0.09);
+      --color-link:        #2f6f8f;
+      --font-sans:   'Geist', system-ui, -apple-system, sans-serif;
+      --font-serif:  'Instrument Serif', Georgia, serif;
+      --font-mono:   'Geist Mono', ui-monospace, Menlo, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      padding: 2.5rem 2rem;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .header { margin-bottom: 1.75rem; }
+    .header-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 2.8vw + 0.8rem, 2.35rem);
+      font-weight: 400;
+      line-height: 1.12;
+      color: var(--color-ink);
+      margin-bottom: 0.4rem;
+    }
+    .subtitle {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--color-muted);
+      max-width: 66ch;
+    }
+    .diagram-container { overflow-x: auto; }
+    svg { width: 100%; min-width: 1000px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+    .footer {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--color-rule);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--color-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <p class="header-eyebrow">Actividad II · Análisis sintáctico (EBNF y AST)</p>
+      <h1>Un mismo árbol sintáctico abstracto, cuatro sintaxis concretas</h1>
+      <p class="subtitle">Jerarquía de subprograma, bucles anidados y condicional compartida por R, Python, Rust y Mojo; solo cambia la sintaxis superficial.</p>
+    </div>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ast-matmul-title ast-matmul-desc">
+        <title id="ast-matmul-title">Árbol sintáctico abstracto (AST) del núcleo matmul i-k-j</title>
+        <desc id="ast-matmul-desc">Jerarquía de cuatro niveles compartida por R, Python, Rust y Mojo: definición de subprograma, bucles anidados i y k, guarda condicional de ceros (98.97 % verdadero) y bucle interno j con acumulación.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#5a6070"/>
+          </marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#c2461c"/>
+          </marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f4f4f5"/>
+
+        <text x="24" y="64" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">NIVEL 1 · RAÍZ</text>
+        <text x="24" y="176" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">NIVEL 2 · CUERPO</text>
+        <text x="24" y="288" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">NIVEL 3 · GUARDA</text>
+        <text x="24" y="400" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">NIVEL 4 · NÚCLEO</text>
+
+        <!-- Conectores ortogonales -->
+        <line x1="540" y1="92" x2="540" y2="140" stroke="#5a6070" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 540 116 L 268 116 Q 260 116 260 124 L 260 140" fill="none" stroke="#5a6070" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 540 116 L 812 116 Q 820 116 820 124 L 820 140" fill="none" stroke="#5a6070" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <line x1="540" y1="204" x2="540" y2="252" stroke="#c2461c" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <rect x="552" y="220" width="96" height="14" rx="2" fill="#f4f4f5"/>
+        <text x="600" y="230" fill="#c2461c" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">ITERACIÓN I, K</text>
+
+        <path d="M 492 316 L 492 332 Q 492 340 484 340 L 388 340 Q 380 340 380 348 L 380 364" fill="none" stroke="#c2461c" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <rect x="380" y="322" width="104" height="14" rx="2" fill="#f4f4f5"/>
+        <text x="432" y="332" fill="#c2461c" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">TRUE (98.97 %)</text>
+
+        <path d="M 588 316 L 588 332 Q 588 340 596 340 L 692 340 Q 700 340 700 348 L 700 364" fill="none" stroke="#5a6070" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <rect x="596" y="322" width="108" height="14" rx="2" fill="#f4f4f5"/>
+        <text x="650" y="332" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">FALSE (413 CEROS)</text>
+
+        <!-- Raíz: FuncDef -->
+        <rect x="380" y="32" width="320" height="60" rx="6" fill="#f4f4f5"/>
+        <rect x="380" y="32" width="320" height="60" rx="6" fill="#ffffff" stroke="#1e2330" stroke-width="1.2"/>
+        <rect x="392" y="40" width="52" height="12" rx="2" fill="transparent" stroke="rgba(30,35,48,0.35)" stroke-width="0.8"/>
+        <text x="418" y="49" fill="#1e2330" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">FUNCDEF</text>
+        <text x="540" y="64" fill="#1e2330" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">multiplicar_matrices(a, b, n)</text>
+        <text x="540" y="80" fill="#5a6070" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">function (R) · def (Py/Mojo) · fn (Rust)</text>
+
+        <!-- Nivel 2 Izquierda: Init -->
+        <rect x="160" y="144" width="200" height="60" rx="6" fill="#f4f4f5"/>
+        <rect x="160" y="144" width="200" height="60" rx="6" fill="rgba(30,35,48,0.04)" stroke="#5a6070" stroke-width="1"/>
+        <rect x="172" y="152" width="36" height="12" rx="2" fill="transparent" stroke="rgba(90,96,112,0.45)" stroke-width="0.8"/>
+        <text x="190" y="161" fill="#5a6070" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">INIT</text>
+        <text x="260" y="176" fill="#1e2330" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Reservar arreglo C</text>
+        <text x="260" y="192" fill="#5a6070" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">1D plano · n² floats = 0.0</text>
+
+        <!-- Nivel 2 Centro: For i / For k -->
+        <rect x="404" y="144" width="272" height="60" rx="6" fill="#f4f4f5"/>
+        <rect x="404" y="144" width="272" height="60" rx="6" fill="#ffffff" stroke="#1e2330" stroke-width="1"/>
+        <rect x="416" y="152" width="52" height="12" rx="2" fill="transparent" stroke="rgba(30,35,48,0.35)" stroke-width="0.8"/>
+        <text x="442" y="161" fill="#1e2330" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">BUCLES</text>
+        <text x="540" y="176" fill="#1e2330" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">For i ∈ [0, n) → For k ∈ [0, n)</text>
+        <text x="540" y="192" fill="#5a6070" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">a_ik := a[i·n + k] · localidad row-major</text>
+
+        <!-- Nivel 2 Derecha: Return -->
+        <rect x="720" y="144" width="200" height="60" rx="6" fill="#f4f4f5"/>
+        <rect x="720" y="144" width="200" height="60" rx="6" fill="rgba(30,35,48,0.04)" stroke="#5a6070" stroke-width="1"/>
+        <rect x="732" y="152" width="44" height="12" rx="2" fill="transparent" stroke="rgba(90,96,112,0.45)" stroke-width="0.8"/>
+        <text x="754" y="161" fill="#5a6070" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">RETURN</text>
+        <text x="820" y="176" fill="#1e2330" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Retornar matriz C</text>
+        <text x="820" y="192" fill="#5a6070" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">c (Rust) · return c^ (Mojo)</text>
+
+        <!-- Nivel 3 Centro (FOCAL): If guarda -->
+        <rect x="392" y="256" width="296" height="60" rx="6" fill="#f4f4f5"/>
+        <rect x="392" y="256" width="296" height="60" rx="6" fill="rgba(194,70,28,0.09)" stroke="#c2461c" stroke-width="1.2"/>
+        <rect x="404" y="264" width="60" height="12" rx="2" fill="transparent" stroke="rgba(194,70,28,0.5)" stroke-width="0.8"/>
+        <text x="434" y="273" fill="#c2461c" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">IF GUARDA</text>
+        <text x="540" y="288" fill="#1e2330" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Si a_ik != 0.0</text>
+        <text x="540" y="304" fill="#c2461c" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">ejecuta 7.92M de 8.00M MACs (omite a_ik = 0)</text>
+
+        <!-- Nivel 4 Izquierda: For j + MAC -->
+        <rect x="240" y="368" width="280" height="64" rx="6" fill="#f4f4f5"/>
+        <rect x="240" y="368" width="280" height="64" rx="6" fill="#ffffff" stroke="#2f6f8f" stroke-width="1.2"/>
+        <rect x="252" y="376" width="68" height="12" rx="2" fill="transparent" stroke="rgba(47,111,143,0.45)" stroke-width="0.8"/>
+        <text x="286" y="385" fill="#2f6f8f" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">FOR J · MAC</text>
+        <text x="380" y="400" fill="#1e2330" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">For j ∈ [0, n) · Acumulación</text>
+        <text x="380" y="416" fill="#2f6f8f" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">c[i·n + j] += a_ik * b[k·n + j]</text>
+
+        <!-- Nivel 4 Derecha: Skip -->
+        <rect x="580" y="368" width="240" height="64" rx="6" fill="#f4f4f5"/>
+        <rect x="580" y="368" width="240" height="64" rx="6" fill="rgba(30,35,48,0.02)" stroke="rgba(30,35,48,0.28)" stroke-width="1" stroke-dasharray="4,3"/>
+        <rect x="592" y="376" width="44" height="12" rx="2" fill="transparent" stroke="rgba(90,96,112,0.4)" stroke-width="0.8"/>
+        <text x="614" y="385" fill="#5a6070" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">OMITIR</text>
+        <text x="700" y="400" fill="#303541" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Siguiente iteración k</text>
+        <text x="700" y="416" fill="#5a6070" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">ahorra 82,600 MACs en N=200</text>
+
+        <!-- Leyenda inferior -->
+        <line x1="24" y1="472" x2="976" y2="472" stroke="rgba(30,35,48,0.12)" stroke-width="1"/>
+        <rect x="24" y="492" width="14" height="10" rx="2" fill="#ffffff" stroke="#1e2330" stroke-width="1"/>
+        <text x="44" y="500" fill="#303541" font-size="9" font-family="'Geist', sans-serif">Estructura de control</text>
+        <rect x="180" y="492" width="14" height="10" rx="2" fill="rgba(194,70,28,0.09)" stroke="#c2461c" stroke-width="1"/>
+        <text x="200" y="500" fill="#303541" font-size="9" font-family="'Geist', sans-serif">Guarda condicional (nodo focal)</text>
+        <rect x="380" y="492" width="14" height="10" rx="2" fill="#ffffff" stroke="#2f6f8f" stroke-width="1"/>
+        <text x="400" y="500" fill="#303541" font-size="9" font-family="'Geist', sans-serif">Bucle vectorizable (SSE2 en Rust)</text>
+        <text x="976" y="500" fill="#5a6070" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">Gramática EBNF ISO/IEC 14977:1996</text>
+      </svg>
+    </div>
+    <div class="footer">
+      <span>Núcleo común: benchmarks/{r,python,rust,mojo}</span>
+      <span>UNEG · Lenguaje y Compiladores 2026-II · Binarios en Fuga</span>
+    </div>
+  </div>
+</body>
+</html>
