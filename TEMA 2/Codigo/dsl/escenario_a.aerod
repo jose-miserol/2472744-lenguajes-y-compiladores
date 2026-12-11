@@ -1,0 +1,124 @@
+// ============================================================================
+// ESCENARIO OPERATIVO A: Evasion Dinamica de Obstaculos y Gestion Critica
+//                        de Bateria en Ruta
+// Lenguaje: AERO-D v1.0 (DSL para Sistemas Ciberfisicos de Control de Drones)
+// ============================================================================
+
+mision Patrulla_Perimetral_A {
+    // Declaracion de umbrales y limites de seguridad ciberfisica
+    var umbral_obstaculo      : distancia := 3.5m;
+    var umbral_bateria        : porcentaje := 18%;
+    var altitud_crucero       : distancia := 15.0m;
+    var altitud_maxima        : distancia := 30.0m;
+    var paso_ascenso          : distancia := 2.5m;
+    var paso_avance           : distancia := 10.0m;
+    var limite_ruta_x         : distancia := 50.0m;
+    var max_evasiones         : entero := 3;
+    var max_iteraciones       : entero := 100;
+
+    var pos_x                 : distancia := 0.0m;
+    var pos_y                 : distancia := 0.0m;
+    var pos_z                 : distancia := 0.0m;
+    var dist_actual           : distancia := 0.0m;
+    var bat_actual            : porcentaje := 0%;
+    var dist_reeval           : distancia := 0.0m;
+    var evasiones_consecutivas: entero := 0;
+    var iteraciones           : entero := 0;
+    var mision_activa         : booleano := verdadero;
+    var en_vuelo              : booleano := falso;
+
+    // Verificacion de seguridad previa al despegue
+    bat_actual := leer_bateria();
+    dist_actual := distancia_obstaculo();
+
+    si bat_actual >= umbral_bateria y dist_actual >= umbral_obstaculo entonces
+        armar_motores;
+        despegar(altitud_crucero);
+        en_vuelo := verdadero;
+        pos_z := leer_altitud();
+        registrar_evento("INICIO_PATRULLA_A");
+
+        // Bucle iterativo acotado de patrulla y supervision continua
+        mientras mision_activa y iteraciones < max_iteraciones hacer
+            iteraciones := iteraciones + 1;
+            dist_actual := distancia_obstaculo();
+            bat_actual := leer_bateria();
+            pos_z := leer_altitud();
+
+            si bat_actual < umbral_bateria entonces
+                // Prioridad 1: Gestion critica de bateria (< 18%)
+                suspender_avance();
+                activar_baliza();
+                registrar_evento("ALERTA_BATERIA_CRITICA_RTL");
+                activar_retorno_base();
+                aterrizar_seguro;
+                desarmar_motores;
+                en_vuelo := falso;
+                mision_activa := falso;
+            sino_si dist_actual < umbral_obstaculo entonces
+                // Prioridad 2: Evasion dinamica de obstaculo (< 3.5m) con cotas de seguridad
+                suspender_avance();
+                evasiones_consecutivas := evasiones_consecutivas + 1;
+
+                si evasiones_consecutivas > max_evasiones o pos_z + paso_ascenso > altitud_maxima entonces
+                    activar_baliza();
+                    registrar_evento("LIMITE_EVASION_O_TECHO_RTL");
+                    activar_retorno_base();
+                    aterrizar_seguro;
+                    desarmar_motores;
+                    en_vuelo := falso;
+                    mision_activa := falso;
+                sino
+                    registrar_evento("OBSTACULO_DETECTADO_EVASION");
+                    pos_z := pos_z + paso_ascenso;
+                    mover_a(pos_x, pos_y, pos_z);
+
+                    // Reevaluacion obligatoria del entorno tras maniobra compensatoria
+                    dist_reeval := distancia_obstaculo();
+                    bat_actual := leer_bateria();
+                    si bat_actual < umbral_bateria entonces
+                        activar_baliza();
+                        registrar_evento("BATERIA_CRITICA_POST_EVASION");
+                        activar_retorno_base();
+                        aterrizar_seguro;
+                        desarmar_motores;
+                        en_vuelo := falso;
+                        mision_activa := falso;
+                    sino_si dist_reeval < umbral_obstaculo entonces
+                        registrar_evento("OBSTACULO_PERSISTENTE_DESVIO_LATERAL");
+                        pos_y := pos_y + 4.0m;
+                        mover_a(pos_x, pos_y, pos_z);
+                    sino
+                        evasiones_consecutivas := 0;
+                        registrar_evento("ENTORNO_DESPEJADO_REANUDAR");
+                    fin_si;
+                fin_si;
+            sino
+                // Avance nominal sobre el corredor de inspeccion
+                evasiones_consecutivas := 0;
+                pos_x := pos_x + paso_avance;
+                mover_a(pos_x, pos_y, pos_z);
+                si pos_x >= limite_ruta_x entonces
+                    registrar_evento("PATRULLA_COMPLETADA_EXITO");
+                    activar_retorno_base();
+                    aterrizar_seguro;
+                    desarmar_motores;
+                    en_vuelo := falso;
+                    mision_activa := falso;
+                fin_si;
+            fin_si;
+        fin_mientras;
+    sino
+        registrar_evento("ABORTO_EN_TIERRA_PRECONDICIONES_A");
+        mision_activa := falso;
+    fin_si;
+
+    // Garantia estructural de estado seguro al cierre
+    si en_vuelo entonces
+        activar_retorno_base();
+        aterrizar_seguro;
+        en_vuelo := falso;
+    fin_si;
+    desarmar_motores;
+    registrar_evento("FIN_SEGURO_MISION_A");
+}

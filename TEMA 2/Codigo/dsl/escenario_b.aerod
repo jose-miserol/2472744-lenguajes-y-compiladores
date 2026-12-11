@@ -1,0 +1,110 @@
+// ============================================================================
+// ESCENARIO OPERATIVO B: Mision de Entrega / Respuesta en Entorno Variable
+// Lenguaje: AERO-D v1.0 (DSL para Sistemas Ciberfisicos de Control de Drones)
+// ============================================================================
+
+mision Entrega_Entorno_Variable_B {
+    // Parametros de destino, punto de control y zona de espera segura
+    var destino_x         : distancia := 40.0m;
+    var destino_y         : distancia := 25.0m;
+    var altitud_objetivo  : distancia := 12.0m;
+
+    var wp_siguiente_x    : distancia := 60.0m;
+    var wp_siguiente_y    : distancia := 10.0m;
+
+    var espera_x          : distancia := 15.0m;
+    var espera_y          : distancia := 5.0m;
+    var altitud_espera    : distancia := 8.0m;
+
+    // Umbrales operacionales y de seguridad
+    var bat_min_despegue  : porcentaje := 40%;
+    var bat_min_aprox     : porcentaje := 22%;
+    var despeje_minimo    : distancia := 4.0m;
+    var umbral_prox       : distancia := 3.5m;
+    var max_reintentos    : entero := 3;
+
+    // Variables de estado de ejecucion
+    var bat_inicial       : porcentaje := 0%;
+    var dist_inicial      : distancia := 0.0m;
+    var bat_actual        : porcentaje := 0%;
+    var dist_actual       : distancia := 0.0m;
+    var estable           : booleano := falso;
+    var en_vuelo          : booleano := falso;
+    var entrega_realizada : booleano := falso;
+    var condicion_adversa : booleano := falso;
+    var reintentos        : entero := 0;
+
+    // Fase 1: Evaluacion obligatoria de precondiciones antes del despegue
+    bat_inicial := leer_bateria();
+    dist_inicial := distancia_obstaculo();
+    estable := estabilidad_valida();
+
+    si bat_inicial >= bat_min_despegue y dist_inicial >= despeje_minimo y estable entonces
+        registrar_evento("PRECONDICIONES_VALIDAS_INICIANDO_VUELO");
+        armar_motores;
+        despegar(altitud_objetivo);
+        en_vuelo := verdadero;
+
+        // Fase 2: Aproximacion controlada hacia el punto objetivo
+        mover_a(destino_x, destino_y, altitud_objetivo);
+
+        mientras no entrega_realizada y no condicion_adversa hacer
+            bat_actual := leer_bateria();
+            dist_actual := distancia_obstaculo();
+            estable := estabilidad_valida();
+
+            si bat_actual < bat_min_aprox entonces
+                registrar_evento("PERDIDA_MARGEN_ENERGETICO_PLAN_B");
+                condicion_adversa := verdadero;
+            sino_si dist_actual >= umbral_prox y estable entonces
+                // Objetivo alcanzable y lecturas validas: ejecutar liberacion
+                liberar_carga();
+                entrega_realizada := verdadero;
+                registrar_evento("CARGA_LIBERADA_EXITO");
+                // Continuar al siguiente punto de control
+                mover_a(wp_siguiente_x, wp_siguiente_y, altitud_objetivo);
+                registrar_evento("ARRIBO_PUNTO_CONTROL_SIGUIENTE");
+            sino
+                // Perturbacion transitoria: reintentar estabilizacion o activar plan B
+                reintentos := reintentos + 1;
+                suspender_avance();
+                registrar_evento("CONDICION_INESTABLE_REINTENTO");
+                si reintentos >= max_reintentos entonces
+                    registrar_evento("CONDICION_ADVERSA_PERSISTENTE_PLAN_B");
+                    condicion_adversa := verdadero;
+                sino
+                    mover_a(destino_x, destino_y, altitud_objetivo + 2.0m);
+                fin_si;
+            fin_si;
+        fin_mientras;
+
+        // Fase 3: Ejecucion de plan alternativo o cierre nominal
+        si condicion_adversa entonces
+            activar_baliza();
+            bat_actual := leer_bateria();
+            si bat_actual >= 18% entonces
+                registrar_evento("PLAN_ALTERNATIVO_PUNTO_ESPERA");
+                mover_a(espera_x, espera_y, altitud_espera);
+                aterrizar_seguro;
+            sino
+                registrar_evento("PLAN_ALTERNATIVO_ATERRIZAJE_INMEDIATO");
+                aterrizar_seguro;
+            fin_si;
+            en_vuelo := falso;
+        sino
+            activar_retorno_base();
+            aterrizar_seguro;
+            en_vuelo := falso;
+        fin_si;
+    sino
+        registrar_evento("ABORTO_EN_TIERRA_PRECONDICIONES_INSUFICIENTES");
+    fin_si;
+
+    // Invariante de seguridad global: nunca dejar motores armados indebidamente
+    si en_vuelo entonces
+        aterrizar_seguro;
+        en_vuelo := falso;
+    fin_si;
+    desarmar_motores;
+    registrar_evento("FIN_SEGURO_MISION_B");
+}
